@@ -1,0 +1,40 @@
+
+> nutrifyme@0.1.0 dev
+> next dev
+
+▲ Next.js 16.4.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.29.185:3000
+- Environments: .env.local
+✓ Ready in 533ms
+✓ Running next.config.ts took 36ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+ GET /plan 200 in 4.7s (next.js: 1226ms, proxy.ts: 1209ms, application-code: 2.3s)
+ POST /api/plan/generate 200 in 8.5s (next.js: 340ms, application-code: 8.2s)
+ GET /plan 200 in 1353ms (next.js: 109ms, proxy.ts: 470ms, application-code: 775ms)
+ POST /api/plan/swap 200 in 6.6s (next.js: 10ms, application-code: 6.6s)
+ POST /api/plan/swap 200 in 7.0s (next.js: 90ms, application-code: 6.9s)
+✓ Compiled in 55ms
+✓ Compiled in 113ms
+ GET /plan 200 in 1842ms (next.js: 35ms, proxy.ts: 1768ms, application-code: 40ms)
+✓ Compiled in 52ms
+[browser] ./components/plan/plan-view.tsx:1113:18
+Error: Expected '</', got 'jsx text'
+  1111 |         </Button>
+  1112 |        
+> 1113 |         </Button>
+       |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 1114 |         <Button
+       | ^^^^^^^^
+  1115 |           type="button"
+  1116 |           variant="ghost"
+  1117 |           size="icon"
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/plan/plan-view.tsx
+    ./app/(app)/plan/page.tsx 

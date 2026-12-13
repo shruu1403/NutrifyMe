@@ -2,14 +2,26 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/*
+ * NutrifyMe — "Indian street-food festival" single light theme.
+ * Palette: cream #FFF3DC, magenta #C2185B, mustard #F5A623,
+ * teal #0F9D8A, tomato #E53935, navy #1B1F3B.
+ * No theme switcher: this is the only theme.
+ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-poppins);
+  --font-heading: var(--font-baloo);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-cream: #fff3dc;
+  --color-cream-deep: #f6e6c7;
+  --color-magenta: #c2185b;
+  --color-mustard: #f5a623;
+  --color-teal: #0f9d8a;
+  --color-tomato: #e53935;
+  --color-navy: #1b1f3b;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -27,6 +39,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -49,82 +62,160 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #fff3dc;
+  --foreground: #1b1f3b;
+  --card: #fffdf7;
+  --card-foreground: #1b1f3b;
+  --popover: #fffdf7;
+  --popover-foreground: #1b1f3b;
+  --primary: #c2185b;
+  --primary-foreground: #fff3dc;
+  --secondary: #f5a623;
+  --secondary-foreground: #1b1f3b;
+  --muted: #f6e6c7;
+  --muted-foreground: #5c6079;
+  --accent: #0f9d8a;
+  --accent-foreground: #1b1f3b;
+  --destructive: #c62828;
+  --destructive-foreground: #fff3dc;
+  --border: #e4cfa6;
+  --input: #d9c39a;
+  --ring: #c2185b;
+  --chart-1: #0f9d8a;
+  --chart-2: #f5a623;
+  --chart-3: #c2185b;
+  --chart-4: #e53935;
+  --chart-5: #1b1f3b;
+  --radius: 1rem;
+  --sidebar: #1b1f3b;
+  --sidebar-foreground: #fff3dc;
+  --sidebar-primary: #f5a623;
+  --sidebar-primary-foreground: #1b1f3b;
+  --sidebar-accent: #2a2f55;
+  --sidebar-accent-foreground: #fff3dc;
+  --sidebar-border: #343a63;
+  --sidebar-ring: #f5a623;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        color-mix(in srgb, var(--color-magenta) 5%, transparent) 0 1.5px,
+        transparent 1.5px 22px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        color-mix(in srgb, var(--color-teal) 5%, transparent) 0 1.5px,
+        transparent 1.5px 22px
+      ),
+      radial-gradient(
+        circle at 50% 0%,
+        color-mix(in srgb, var(--color-mustard) 16%, transparent),
+        transparent 62%
+      );
+    background-attachment: fixed;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-mustard) 55%, transparent);
+    color: var(--foreground);
+  }
+}
+
+@layer components {
+  /* Soft rangoli/diamond panel used on headers and empty states. */
+  .festive-panel {
+    background-image:
+      radial-gradient(
+        circle at 1px 1px,
+        color-mix(in srgb, var(--foreground) 12%, transparent) 1px,
+        transparent 1.5px
+      );
+    background-size: 16px 16px;
+  }
+
+  .shadow-chunky {
+    box-shadow: 3px 3px 0 0 var(--foreground);
+  }
+
+  .shadow-chunky-lg {
+    box-shadow: 5px 5px 0 0 var(--foreground);
+  }
+
+  /* Chunky buttons: dark outline + offset shadow. The shadow collapses on press. */
+  [data-slot="button"][data-variant]:not([data-variant="ghost"]):not(
+      [data-variant="link"]
+    ) {
+    box-shadow: 3px 3px 0 0 var(--foreground);
+  }
+
+  [data-slot="button"][data-variant]:not([data-variant="ghost"]):not(
+      [data-variant="link"]
+    ):active:not(:disabled) {
+    box-shadow: 1px 1px 0 0 var(--foreground);
+  }
+
+  .cn-toast {
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    border: 2px solid var(--foreground) !important;
+    border-radius: 1rem !important;
+    box-shadow: 4px 4px 0 0 var(--foreground) !important;
+  }
+}
+
+@layer utilities {
+  .text-shadow-soft {
+    text-shadow: 0 1px 0 color-mix(in srgb, var(--background) 65%, transparent);
+  }
+}
+
+/* Mobile-first accessibility: every tap target is at least 44px on phones. */
+@media (max-width: 767px) {
+  [data-slot="button"],
+  [data-slot="select-trigger"] {
+    min-height: 44px;
+  }
+  [data-slot="button"][data-size^="icon"],
+  [data-slot="button"]:has(> svg:only-child) {
+    min-width: 44px;
+  }
+  [data-slot="input"],
+  [data-slot="select-trigger"] {
+    min-height: 44px;
+  }
+  [data-slot="checkbox"]::after {
+    inset: -0.75rem;
+  }
+}
+
+/* Respect reduced-motion: remove non-essential movement and looping animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
